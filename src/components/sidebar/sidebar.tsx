@@ -3,6 +3,7 @@ import { useEffect, useRef } from "react";
 import SimpleBar from "simplebar-react";
 import { Offcanvas } from "@/components/bootstrap/offcanvas";
 import { useLayout } from "@/contexts/layout-context";
+import { useLanguage } from "@/i18n/language-context";
 import { cx } from "@/lib/cx";
 import { SidebarNav } from "./sidebar-nav";
 
@@ -11,6 +12,7 @@ import { SidebarNav } from "./sidebar-nav";
  * offcanvas sheet that the toggle opens (LayoutProvider).
  */
 export function Sidebar() {
+  const { t } = useLanguage();
   const { sheetOpen, setSheetOpen, collapsed } = useLayout();
   const ref = useRef<HTMLElement>(null);
   const previous = useRef(collapsed);
@@ -56,7 +58,7 @@ export function Sidebar() {
         document.querySelector<HTMLElement>(".js-sidebar-toggle")?.focus()
       }
       className={cx("sidebar js-sidebar", collapsed && "collapsed")}
-      aria-label="Sidebar"
+      aria-label={t("sidebar.label")}
     >
       <SimpleBar className="sidebar-content js-simplebar">
         <Link className="sidebar-brand" to="/" onClick={closeSheet}>
@@ -67,17 +69,17 @@ export function Sidebar() {
 
         <div className="sidebar-cta">
           <div className="sidebar-cta-content">
-            <strong className="d-inline-block mb-2">Upgrade to Pro</strong>
-            <div className="mb-3 text-sm">
-              AdminKit PRO, the premium version, has more components.
-            </div>
+            <strong className="d-inline-block mb-2">
+              {t("sidebar.upgrade")}
+            </strong>
+            <div className="mb-3 text-sm">{t("sidebar.proDescription")}</div>
             <div className="d-grid">
               <Link
                 to="/upgrade-to-pro"
                 className="btn btn-primary"
                 onClick={closeSheet}
               >
-                Upgrade to Pro
+                {t("sidebar.upgrade")}
               </Link>
             </div>
           </div>

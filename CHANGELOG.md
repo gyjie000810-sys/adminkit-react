@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Add a Simplified Chinese language switch for dashboard navigation and the profile page.
+
 - Social preview image: `public/og-image.png` (1200x630) with its `og:image` and `twitter:card` tags in `index.html`. Change the domain in the image URL to yours.
 
 ### Changed

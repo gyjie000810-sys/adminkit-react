@@ -5,15 +5,22 @@ import {
   DropdownMenu,
   DropdownToggle,
 } from "@/components/bootstrap/dropdown";
+import { useLanguage } from "@/i18n/language-context";
 import { asset } from "@/lib/site";
 
 /** The account menu: a settings icon on small screens, the avatar and name from sm up */
 export function NavbarUser() {
+  const { t } = useLanguage();
   return (
-    <Dropdown as="li" className="nav-item dropdown" display="static">
+    <Dropdown
+      as="li"
+      className="nav-item dropdown"
+      display="static"
+      closeOnBlur
+    >
       <DropdownToggle
         className="nav-icon dropdown-toggle d-inline-block d-sm-none"
-        aria-label="Account"
+        aria-label={t("account.label")}
       >
         <Settings className="align-middle" />
       </DropdownToggle>{" "}
@@ -29,21 +36,23 @@ export function NavbarUser() {
       </DropdownToggle>
       <DropdownMenu className="dropdown-menu-end">
         <Link className="dropdown-item" to="/pages-profile">
-          <User className="align-middle me-1" /> Profile
+          <User className="align-middle me-1" /> {t("profile.title")}
         </Link>
         <a className="dropdown-item" href="#">
-          <ChartPie className="align-middle me-1" /> Analytics
+          <ChartPie className="align-middle me-1" /> {t("nav.analytics")}
         </a>
         <div className="dropdown-divider" />
         <Link className="dropdown-item" to="/">
-          <Settings className="align-middle me-1" /> Settings &amp; Privacy
+          <Settings className="align-middle me-1" />{" "}
+          {t("account.settingsPrivacy")}
         </Link>
         <a className="dropdown-item" href="#">
-          <CircleQuestionMark className="align-middle me-1" /> Help Center
+          <CircleQuestionMark className="align-middle me-1" />{" "}
+          {t("common.helpCenter")}
         </a>
         <div className="dropdown-divider" />
         <a className="dropdown-item" href="#">
-          Log out
+          {t("account.logOut")}
         </a>
       </DropdownMenu>
     </Dropdown>

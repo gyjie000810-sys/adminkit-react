@@ -4,6 +4,7 @@ import {
   DropdownMenu,
   DropdownToggle,
 } from "@/components/bootstrap/dropdown";
+import { useLanguage } from "@/i18n/language-context";
 import { asset } from "@/lib/site";
 
 const messages = [
@@ -34,11 +35,17 @@ const messages = [
 ];
 
 export function NavbarMessages() {
+  const { t } = useLanguage();
   return (
-    <Dropdown as="li" className="nav-item dropdown" display="static">
+    <Dropdown
+      as="li"
+      className="nav-item dropdown"
+      display="static"
+      closeOnBlur
+    >
       <DropdownToggle
         className="nav-icon dropdown-toggle"
-        aria-label="Messages"
+        aria-label={t("messages.label")}
       >
         <div className="position-relative">
           <MessageSquare className="align-middle" />
@@ -46,7 +53,7 @@ export function NavbarMessages() {
       </DropdownToggle>
       <DropdownMenu className="dropdown-menu-lg dropdown-menu-end py-0">
         <div className="dropdown-menu-header">
-          <div className="position-relative">4 New Messages</div>
+          <div className="position-relative">{t("messages.new")}</div>
         </div>
         <div className="list-group">
           {messages.map((message) => (
@@ -64,10 +71,10 @@ export function NavbarMessages() {
                 <div className="col-10 ps-2">
                   <div className="text-dark">{message.name}</div>
                   <div className="text-body-secondary small mt-1">
-                    {message.text}
+                    <span lang="en">{message.text}</span>
                   </div>
                   <div className="text-body-secondary small mt-1">
-                    {message.time}
+                    <span lang="en">{message.time}</span>
                   </div>
                 </div>
               </div>
@@ -76,7 +83,7 @@ export function NavbarMessages() {
         </div>
         <div className="dropdown-menu-footer">
           <a href="#" className="text-body-secondary">
-            Show all messages
+            {t("messages.showAll")}
           </a>
         </div>
       </DropdownMenu>

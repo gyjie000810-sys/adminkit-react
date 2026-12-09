@@ -1,7 +1,16 @@
 import { Fragment } from "react";
+import { useLanguage } from "@/i18n/language-context";
 import { site } from "@/lib/site";
 
+const footerLinks = [
+  "footer.support",
+  "common.helpCenter",
+  "footer.privacy",
+  "footer.terms",
+] as const;
+
 export function Footer() {
+  const { t } = useLanguage();
   return (
     <footer className="footer reveal">
       <div className="container-fluid">
@@ -21,14 +30,14 @@ export function Footer() {
                 href="https://adminkit.io/"
                 target="_blank"
               >
-                <strong>Bootstrap Admin Template</strong>
+                <strong>{t("footer.template")}</strong>
               </a>{" "}
               &copy; {site.year}
             </p>
           </div>
           <div className="col-6 text-end">
             <ul className="list-inline">
-              {["Support", "Help Center", "Privacy", "Terms"].map((link) => (
+              {footerLinks.map((link) => (
                 <Fragment key={link}>
                   <li className="list-inline-item">
                     <a
@@ -36,7 +45,7 @@ export function Footer() {
                       href="https://adminkit.io/"
                       target="_blank"
                     >
-                      {link}
+                      {t(link)}
                     </a>
                   </li>{" "}
                 </Fragment>

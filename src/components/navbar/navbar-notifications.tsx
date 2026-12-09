@@ -5,6 +5,8 @@ import {
   DropdownToggle,
 } from "@/components/bootstrap/dropdown";
 
+import { useLanguage } from "@/i18n/language-context";
+
 const notifications = [
   {
     icon: <CircleExclamationPoint className="text-danger" />,
@@ -32,31 +34,39 @@ const notifications = [
 ];
 
 export function NavbarNotifications() {
+  const { t } = useLanguage();
   return (
-    <Dropdown as="li" className="nav-item dropdown" display="static">
+    <Dropdown
+      as="li"
+      className="nav-item dropdown"
+      display="static"
+      closeOnBlur
+    >
       <DropdownToggle className="nav-icon dropdown-toggle">
         <div className="position-relative">
-          <span className="visually-hidden">Notifications</span>
+          <span className="visually-hidden">{t("notifications.label")}</span>
           <Bell className="align-middle" />
           <span className="indicator">4</span>
         </div>
       </DropdownToggle>
       <DropdownMenu className="dropdown-menu-lg dropdown-menu-end py-0">
-        <div className="dropdown-menu-header">4 New Notifications</div>
+        <div className="dropdown-menu-header">{t("notifications.new")}</div>
         <div className="list-group">
           {notifications.map((notification) => (
             <a href="#" className="list-group-item" key={notification.title}>
               <div className="row g-0 align-items-center">
                 <div className="col-2">{notification.icon}</div>
                 <div className="col-10">
-                  <div className="text-dark">{notification.title}</div>
+                  <div className="text-dark" lang="en">
+                    {notification.title}
+                  </div>
                   {notification.text && (
                     <div className="text-body-secondary small mt-1">
-                      {notification.text}
+                      <span lang="en">{notification.text}</span>
                     </div>
                   )}
                   <div className="text-body-secondary small mt-1">
-                    {notification.time}
+                    <span lang="en">{notification.time}</span>
                   </div>
                 </div>
               </div>
@@ -65,7 +75,7 @@ export function NavbarNotifications() {
         </div>
         <div className="dropdown-menu-footer">
           <a href="#" className="text-body-secondary">
-            Show all notifications
+            {t("notifications.showAll")}
           </a>
         </div>
       </DropdownMenu>
