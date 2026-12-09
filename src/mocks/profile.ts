@@ -3,61 +3,61 @@
 export const team = [
   {
     name: "Sharon Lessman",
-    role: "Head of Design",
+    role: "team.designLead",
     avatar: "avatar-3.jpg",
     email: "sharon.lessman@example.com",
   },
   {
     name: "Christina Mason",
-    role: "Lead Developer",
+    role: "team.devLead",
     avatar: "avatar-4.jpg",
     email: "christina.mason@example.com",
   },
   {
     name: "William Harris",
-    role: "Product Manager",
+    role: "team.productManager",
     avatar: "avatar-2.jpg",
     email: "william.harris@example.com",
   },
   {
     name: "Vanessa Tucker",
-    role: "UX Researcher",
+    role: "team.uxResearcher",
     avatar: "avatar-5.jpg",
     email: "vanessa.tucker@example.com",
   },
-];
+] as const;
 
 export const projects = [
   {
     name: "Company posters",
-    role: "Lead designer",
-    status: "In progress",
+    role: "project.leadDesigner",
+    status: "project.inProgress",
     color: "warning",
     progress: 75,
-    due: "Nov 6, 2026",
+    due: "2026-11-06",
   },
   {
     name: "Upgrade CRM software",
-    role: "UI design",
-    status: "In progress",
+    role: "project.uiDesign",
+    status: "project.inProgress",
     color: "warning",
     progress: 50,
-    due: "Nov 20, 2026",
+    due: "2026-11-20",
   },
   {
     name: "New company logo",
-    role: "Brand design",
-    status: "On hold",
+    role: "project.brandDesign",
+    status: "project.onHold",
     color: "danger",
     progress: 20,
-    due: "Dec 4, 2026",
+    due: "2026-12-04",
   },
   {
     name: "Landing page redesign",
-    role: "Lead designer",
-    status: "Finished",
+    role: "project.leadDesigner",
+    status: "project.finished",
     color: "success",
     progress: 100,
-    due: "Oct 16, 2026",
+    due: "2026-10-16",
   },
-];
+] as const;

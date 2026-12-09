@@ -4,26 +4,38 @@ import {
   DropdownMenu,
   DropdownToggle,
 } from "@/components/bootstrap/dropdown";
+import { useLanguage } from "@/i18n/language-context";
 import { useColorMode } from "@/hooks/use-color-mode";
 import type { ColorMode } from "@/lib/config";
 
-const colorModes: { mode: ColorMode; label: string; icon: typeof Sun }[] = [
-  { mode: "light", label: "Light", icon: Sun },
-  { mode: "dark", label: "Dark", icon: Moon },
-  { mode: "auto", label: "Auto", icon: SunMoon },
-];
+const colorModes = [
+  { mode: "light", label: "theme.light", icon: Sun },
+  { mode: "dark", label: "theme.dark", icon: Moon },
+  { mode: "auto", label: "theme.auto", icon: SunMoon },
+] as const satisfies readonly {
+  mode: ColorMode;
+  label: string;
+  icon: typeof Sun;
+}[];
 
 /** Light, dark or auto; the toggle shows the current mode's icon */
 export function NavbarColorMode() {
+  const { t } = useLanguage();
   const [colorMode, setColorMode] = useColorMode();
-  const CurrentMode =
-    colorModes.find(({ mode }) => mode === colorMode)?.icon ?? SunMoon;
+  const current =
+    colorModes.find(({ mode }) => mode === colorMode) ?? colorModes[2];
+  const CurrentMode = current.icon;
 
   return (
-    <Dropdown as="li" className="nav-item dropdown" display="static">
+    <Dropdown
+      as="li"
+      className="nav-item dropdown"
+      display="static"
+      closeOnBlur
+    >
       <DropdownToggle
         className="nav-icon dropdown-toggle"
-        aria-label={`Color mode (${colorMode})`}
+        aria-label={`${t("theme.label")} (${t(current.label)})`}
       >
         <CurrentMode className="align-middle" />
       </DropdownToggle>
@@ -36,7 +48,7 @@ export function NavbarColorMode() {
               aria-pressed={colorMode === mode}
               onClick={() => setColorMode(mode)}
             >
-              <Icon className="align-middle me-1" /> {label}
+              <Icon className="align-middle me-1" /> {t(label)}
             </button>
           </li>
         ))}

@@ -1,17 +1,19 @@
 import { Link } from "react-router";
 import { useLocation } from "react-router";
 import { navigation } from "@/data/navigation";
+import { useLanguage } from "@/i18n/language-context";
 import { cx } from "@/lib/cx";
 
 /** The sidebar menu from src/data/navigation.ts; the current route's item is active */
 export function SidebarNav({ onNavigate }: { onNavigate: () => void }) {
+  const { t } = useLanguage();
   const { pathname } = useLocation();
 
   return (
     <ul className="sidebar-nav">
       {navigation.map((section) => [
         <li key={`header-${section.header}`} className="sidebar-header">
-          {section.header}
+          {t(section.header)}
         </li>,
         ...section.items.map(({ title, href, icon: Icon }) => {
           const active = href === pathname;
@@ -24,7 +26,7 @@ export function SidebarNav({ onNavigate }: { onNavigate: () => void }) {
                 onClick={onNavigate}
               >
                 <Icon className="align-middle" />{" "}
-                <span className="align-middle">{title}</span>
+                <span className="align-middle">{t(title)}</span>
               </Link>
             </li>
           );

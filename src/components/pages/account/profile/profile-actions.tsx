@@ -1,8 +1,10 @@
 import { Copy } from "lucide-react";
 import { type ReactNode, useEffect, useRef, useState } from "react";
+import { useLanguage } from "@/i18n/language-context";
 
 /** Copies the page URL and says so on the button for two seconds */
 export function ProfileCopyLink() {
+  const { t } = useLanguage();
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
@@ -24,7 +26,7 @@ export function ProfileCopyLink() {
       }}
     >
       <Copy className="align-middle me-1" />{" "}
-      <span>{copied ? "Link copied" : "Copy profile link"}</span>
+      <span>{t(copied ? "profile.linkCopied" : "profile.copyLink")}</span>
     </button>
   );
 }
@@ -40,6 +42,7 @@ export function ProfileOlderActivity({
   title: string;
   children: ReactNode;
 }) {
+  const { t } = useLanguage();
   const [shown, setShown] = useState(false);
   const heading = useRef<HTMLHeadingElement>(null);
 
@@ -65,7 +68,7 @@ export function ProfileOlderActivity({
           aria-controls="profile-older-activity"
           onClick={() => setShown(true)}
         >
-          Show older activity
+          {t("profile.showOlderActivity")}
         </button>
       )}
     </>

@@ -68,6 +68,8 @@ type DropdownProps<T extends ElementType> = {
   strategy?: "absolute" | "fixed";
   /** Which clicks close the menu: true (any), inside, outside or false (only the toggle) */
   autoClose?: boolean | "inside" | "outside";
+  /** Close when focus moves from the dropdown to another control. */
+  closeOnBlur?: boolean;
   /** The side the menu opens on; read from the dropup/dropend/dropstart class by default */
   drop?: "down" | "up" | "start" | "end";
 } & Omit<ComponentPropsWithRef<T>, "as">;
@@ -87,8 +89,10 @@ export function Dropdown<T extends ElementType = "div">({
   display = "dynamic",
   strategy = "absolute",
   autoClose = true,
+  closeOnBlur = false,
   drop,
   className,
+  onBlur,
   ...props
 }: DropdownProps<T>) {
   const Component: ElementType = as ?? "div";
@@ -167,7 +171,21 @@ export function Dropdown<T extends ElementType = "div">({
         menuElement,
       }}
     >
-      <Component ref={root} className={className} {...props} />
+      <Component
+        ref={root}
+        className={className}
+        onBlur={(event: React.FocusEvent<HTMLElement>) => {
+          onBlur?.(event);
+          if (
+            closeOnBlur &&
+            event.relatedTarget &&
+            !event.currentTarget.contains(event.relatedTarget)
+          ) {
+            setOpen(false);
+          }
+        }}
+        {...props}
+      />
     </DropdownContext>
   );
 }

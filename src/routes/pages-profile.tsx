@@ -14,18 +14,19 @@ import {
 } from "@/components/pages/account/profile/profile-actions";
 import { PageTitle } from "@/components/ui/page-title";
 import { projects, team } from "@/mocks/profile";
+import { useLanguage } from "@/i18n/language-context";
 import { cx } from "@/lib/cx";
 import { asset } from "@/lib/site";
 
 const skills = [
-  "Figma",
-  "Design systems",
-  "Prototyping",
-  "User research",
-  "Accessibility",
-  "HTML & CSS",
-  "Usability testing",
-];
+  "skills.figma",
+  "skills.designSystems",
+  "skills.prototyping",
+  "skills.userResearch",
+  "skills.accessibility",
+  "skills.htmlCss",
+  "skills.usabilityTesting",
+] as const;
 
 /** An event in the activity feed: who, what, when and an optional comment or files */
 function ActivityItem({
@@ -45,6 +46,7 @@ function ActivityItem({
   extra?: ReactNode;
   children: ReactNode;
 }) {
+  const { language } = useLanguage();
   return (
     <li className="d-flex gap-3">
       <img
@@ -61,11 +63,19 @@ function ActivityItem({
             className="small text-body-secondary text-nowrap"
             dateTime={dateTime}
           >
-            {time}
+            {language === "en"
+              ? time
+              : new Intl.DateTimeFormat(language, {
+                  hour: "numeric",
+                  minute: "2-digit",
+                }).format(new Date(dateTime))}
           </time>
         </div>
         {note && (
-          <p className="border rounded small text-body-secondary px-3 py-2 mt-2 mb-0">
+          <p
+            lang="en"
+            className="border rounded small text-body-secondary px-3 py-2 mt-2 mb-0"
+          >
             {note}
           </p>
         )}
@@ -89,9 +99,16 @@ function FileLink({ name, size }: { name: string; size: string }) {
 }
 
 export default function Page() {
+  const { language, t } = useLanguage();
+  const date = new Intl.DateTimeFormat(language === "en" ? "en-US" : language, {
+    year: "numeric",
+    month: "short",
+    day: "numeric",
+    timeZone: "UTC",
+  });
   return (
     <>
-      <PageTitle title="Profile" badge="Get more page examples" />
+      <PageTitle title={t("profile.title")} badge={t("profile.moreExamples")} />
 
       <div className="card">
         <div className="card-body">
@@ -108,16 +125,16 @@ export default function Page() {
             <div className="col">
               <h2 className="h3 mb-1">Charles Hall</h2>
               <p className="text-body-secondary mb-2">
-                Senior Product Designer, Design team
+                {t("profile.jobTitle")}
               </p>
               <ul className="list-inline small text-body-secondary mb-0">
                 <li className="list-inline-item me-3">
                   <MapPin className="lucide-sm align-text-bottom me-1" />
-                  San Francisco, CA
+                  {t("profile.location")}
                 </li>{" "}
                 <li className="list-inline-item me-3">
                   <Calendar className="lucide-sm align-text-bottom me-1" />
-                  Joined March 2022
+                  {t("profile.joined")}
                 </li>
               </ul>
             </div>
@@ -130,25 +147,25 @@ export default function Page() {
           <dl className="row row-cols-2 row-cols-md-4 g-3 mb-0">
             <div className="col">
               <dt className="small fw-normal text-body-secondary">
-                Active projects
+                {t("profile.activeProjects")}
               </dt>
               <dd className="h3 mb-0">6</dd>
             </div>
             <div className="col">
               <dt className="small fw-normal text-body-secondary">
-                Tasks done in October
+                {t("profile.octoberTasks")}
               </dt>
               <dd className="h3 mb-0">148</dd>
             </div>
             <div className="col">
               <dt className="small fw-normal text-body-secondary">
-                Hours logged in October
+                {t("profile.octoberHours")}
               </dt>
               <dd className="h3 mb-0">126</dd>
             </div>
             <div className="col">
               <dt className="small fw-normal text-body-secondary">
-                Delivered on time
+                {t("profile.onTime")}
               </dt>
               <dd className="h3 mb-0">94%</dd>
             </div>
@@ -160,10 +177,10 @@ export default function Page() {
         <div className="col-xl-4">
           <div className="card">
             <div className="card-header">
-              <h2 className="card-title mb-0">About</h2>
+              <h2 className="card-title mb-0">{t("profile.about")}</h2>
             </div>
             <div className="card-body">
-              <p>
+              <p lang="en">
                 I look after the design system and work with the developers on
                 the CRM and the customer portal. Before joining the team I spent
                 six years designing booking tools for travel companies.
@@ -184,21 +201,21 @@ export default function Page() {
                 </li>
                 <li className="d-flex align-items-center gap-2 mb-2">
                   <Users className="text-body-secondary flex-shrink-0" />
-                  <span>Reports to Sharon Lessman</span>
+                  <span>{t("profile.manager")}</span>
                 </li>
                 <li className="d-flex align-items-center gap-2">
                   <Briefcase className="text-body-secondary flex-shrink-0" />
-                  <span>Full time, Pacific Time (UTC&minus;7)</span>
+                  <span>{t("profile.workSchedule")}</span>
                 </li>
               </ul>
             </div>
             <div className="card-body border-top">
-              <h3 className="h6 card-title">Skills</h3>
+              <h3 className="h6 card-title">{t("profile.skills")}</h3>
               <ul className="list-inline mb-0">
                 {skills.map((skill) => (
                   <Fragment key={skill}>
                     <li className="list-inline-item badge badge-primary-light me-1 my-1">
-                      {skill}
+                      {t(skill)}
                     </li>{" "}
                   </Fragment>
                 ))}
@@ -208,7 +225,7 @@ export default function Page() {
 
           <div className="card">
             <div className="card-header">
-              <h2 className="card-title mb-0">Team</h2>
+              <h2 className="card-title mb-0">{t("profile.team")}</h2>
             </div>
             <ul className="list-group list-group-flush">
               {team.map((member) => (
@@ -226,13 +243,16 @@ export default function Page() {
                   <div className="flex-grow-1">
                     <div className="fw-semibold">{member.name}</div>
                     <div className="small text-body-secondary">
-                      {member.role}
+                      {t(member.role)}
                     </div>
                   </div>
                   <a
                     className="btn btn-sm btn-light border"
                     href={`mailto:${member.email}`}
-                    aria-label={`Email ${member.name}`}
+                    aria-label={t("profile.emailMember").replace(
+                      "{name}",
+                      member.name
+                    )}
                   >
                     <Mail className="align-middle" />
                   </a>
@@ -246,7 +266,7 @@ export default function Page() {
           <div className="card">
             <div className="card-header">
               <h2 className="card-title mb-0" id="profile-projects-title">
-                Projects
+                {t("profile.projects")}
               </h2>
             </div>
             <div
@@ -258,11 +278,13 @@ export default function Page() {
               <table className="table my-0">
                 <thead>
                   <tr>
-                    <th>Project</th>
-                    <th>Status</th>
-                    <th className="d-none d-md-table-cell w-25">Progress</th>
+                    <th>{t("profile.project")}</th>
+                    <th>{t("profile.status")}</th>
+                    <th className="d-none d-md-table-cell w-25">
+                      {t("profile.progress")}
+                    </th>
                     <th className="d-none d-sm-table-cell text-nowrap">
-                      Due date
+                      {t("profile.dueDate")}
                     </th>
                   </tr>
                 </thead>
@@ -272,12 +294,12 @@ export default function Page() {
                       <td>
                         <div className="fw-semibold">{project.name}</div>
                         <div className="small text-body-secondary">
-                          {project.role}
+                          {t(project.role)}
                         </div>
                       </td>
                       <td>
                         <span className={`badge badge-${project.color}-light`}>
-                          {project.status}
+                          {t(project.status)}
                         </span>
                       </td>
                       <td className="d-none d-md-table-cell">
@@ -285,7 +307,10 @@ export default function Page() {
                           <div
                             className="progress progress-sm flex-grow-1"
                             role="progressbar"
-                            aria-label={`${project.name} progress`}
+                            aria-label={t("profile.projectProgress").replace(
+                              "{name}",
+                              project.name
+                            )}
                             aria-valuenow={project.progress}
                             aria-valuemin={0}
                             aria-valuemax={100}
@@ -304,7 +329,9 @@ export default function Page() {
                         </div>
                       </td>
                       <td className="d-none d-sm-table-cell text-nowrap">
-                        {project.due}
+                        <time dateTime={project.due}>
+                          {date.format(new Date(project.due))}
+                        </time>
                       </td>
                     </tr>
                   ))}
@@ -315,10 +342,12 @@ export default function Page() {
 
           <div className="card">
             <div className="card-header">
-              <h2 className="card-title mb-0">Activity</h2>
+              <h2 className="card-title mb-0">{t("profile.activity")}</h2>
             </div>
             <div className="card-body">
-              <h3 className="h6 text-body-secondary mb-3">Today</h3>
+              <h3 className="h6 text-body-secondary mb-3">
+                {t("activity.today")}
+              </h3>
               <ul className="list-unstyled vstack gap-4 mb-4">
                 <ActivityItem
                   avatar="avatar-4.jpg"
@@ -326,7 +355,7 @@ export default function Page() {
                   time="9:42 am"
                   note="The A2 export looks right now. Can you send the print files to the agency before Friday?"
                 >
-                  <strong>Christina Mason</strong> commented on Company posters
+                  <strong>Christina Mason</strong> {t("activity.posterComment")}
                 </ActivityItem>
                 <ActivityItem
                   avatar="avatar.jpg"
@@ -339,19 +368,22 @@ export default function Page() {
                     </div>
                   }
                 >
-                  <strong>You</strong> uploaded 2 files to Company posters
+                  <strong>{t("activity.you")}</strong>{" "}
+                  {t("activity.posterUpload")}
                 </ActivityItem>
                 <ActivityItem
                   avatar="avatar-3.jpg"
                   dateTime="2026-10-28T08:17"
                   time="8:17 am"
                 >
-                  <strong>Sharon Lessman</strong> assigned you Review the
-                  onboarding screens in Upgrade CRM software
+                  <strong>Sharon Lessman</strong>{" "}
+                  {t("activity.onboardingAssignment")}
                 </ActivityItem>
               </ul>
 
-              <h3 className="h6 text-body-secondary mb-3">Yesterday</h3>
+              <h3 className="h6 text-body-secondary mb-3">
+                {t("activity.yesterday")}
+              </h3>
               <ul className="list-unstyled vstack gap-4 mb-4">
                 <ActivityItem
                   avatar="avatar-2.jpg"
@@ -359,15 +391,19 @@ export default function Page() {
                   time="4:30 pm"
                   note="Parking this until the brand workshop on November 12. We'll pick it up with the new brief."
                 >
-                  <strong>William Harris</strong> moved New company logo to{" "}
-                  <span className="badge badge-danger-light">On hold</span>
+                  <strong>William Harris</strong>{" "}
+                  {t("activity.logoStatusChange")}{" "}
+                  <span className="badge badge-danger-light">
+                    {t("project.onHold")}
+                  </span>
                 </ActivityItem>
                 <ActivityItem
                   avatar="avatar.jpg"
                   dateTime="2026-10-27T14:12"
                   time="2:12 pm"
                 >
-                  <strong>You</strong> completed 4 tasks in Upgrade CRM software
+                  <strong>{t("activity.you")}</strong>{" "}
+                  {t("activity.crmTasksCompleted")}
                 </ActivityItem>
                 <ActivityItem
                   avatar="avatar-5.jpg"
@@ -375,28 +411,28 @@ export default function Page() {
                   time="10:48 am"
                   note="7 of 8 people finished the new checkout without help. Most of the trouble was on the address step."
                 >
-                  <strong>Vanessa Tucker</strong> shared the results of
-                  usability test round 3
+                  <strong>Vanessa Tucker</strong>{" "}
+                  {t("activity.usabilityResults")}
                 </ActivityItem>
               </ul>
 
-              <ProfileOlderActivity title="Monday, October 26">
+              <ProfileOlderActivity title={t("activity.olderDate")}>
                 <ul className="list-unstyled vstack gap-4 mb-4">
                   <ActivityItem
                     avatar="avatar.jpg"
                     dateTime="2026-10-26T15:20"
                     time="3:20 pm"
                   >
-                    <strong>You</strong> published version 2.4 of the design
-                    system
+                    <strong>{t("activity.you")}</strong>{" "}
+                    {t("activity.designSystemRelease")}
                   </ActivityItem>
                   <ActivityItem
                     avatar="avatar-4.jpg"
                     dateTime="2026-10-26T09:02"
                     time="9:02 am"
                   >
-                    <strong>Christina Mason</strong> added you to Upgrade CRM
-                    software
+                    <strong>Christina Mason</strong>{" "}
+                    {t("activity.crmMemberAdded")}
                   </ActivityItem>
                 </ul>
               </ProfileOlderActivity>
